@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PollForge — Create & Share Live Polls</title>
+  <meta name="description" content="Create custom live polls in seconds. Share with anyone. Watch results update in real-time." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ═══════ FLOATING PARTICLES BACKGROUND ═══════ -->
+  <div class="bg-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- ═══════ HEADER ═══════ -->
+    <header class="header" id="header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">PollForge</span>
+      </div>
+      <p class="tagline">Create live polls in seconds</p>
+    </header>
+
+    <!-- ═══════ VIEW 1: CREATE POLL ═══════ -->
+    <main class="card glass-card" id="create-card">
+      <div class="card-header">
+        <span class="badge badge-create">
+          <span class="badge-dot"></span>
+          CREATE
+        </span>
+        <h1 id="main-heading">Build Your Poll</h1>
+        <p class="subtitle">Add a question and options — then share the link!</p>
+      </div>
+
+      <form id="create-form" autocomplete="off">
+        <div class="input-group">
+          <label for="poll-question">Your Question</label>
+          <input
+            type="text"
+            id="poll-question"
+            placeholder="e.g. What's the best programming language?"
+            maxlength="200"
+            required
+          />
+          <span class="char-count" id="question-chars">0 / 200</span>
+        </div>
+
+        <div class="options-section">
+          <label>Options <span class="hint">(min 2, max 10)</span></label>
+          <div id="options-list">
+            <div class="option-input-row" data-index="0">
+              <span class="option-number">1</span>
+              <input type="text" class="option-input" placeholder="Option 1" maxlength="100" required />
+            </div>
+            <div class="option-input-row" data-index="1">
+              <span class="option-number">2</span>
+              <input type="text" class="option-input" placeholder="Option 2" maxlength="100" required />
+            </div>
+          </div>
+          <button type="button" class="btn-add-option" id="add-option-btn">
+            <span class="plus-icon">+</span>
+            Add Option
+          </button>
+        </div>
+
+        <button type="submit" class="btn-primary" id="create-btn">
+          <span class="btn-text">Create Poll</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- ═══════ VIEW 2: VOTE ═══════ -->
+    <main class="card glass-card" id="vote-card" style="display:none;">
+      <div class="card-header">
+        <span class="badge badge-live">
+          <span class="badge-dot pulse"></span>
+          LIVE POLL
+        </span>
+        <h1 id="poll-question-display"></h1>
+        <p class="subtitle">Tap an option to cast your vote</p>
+      </div>
+
+      <div class="options" id="vote-options"></div>
+
+      <div class="share-section">
+        <p class="share-label">Share this poll</p>
+        <div class="share-link-box">
+          <input type="text" id="share-url" readonly />
+          <button type="button" class="btn-copy" id="copy-btn" onclick="copyLink()">
+            <span id="copy-text">Copy</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ═══════ VIEW 3: RESULTS ═══════ -->
+    <main class="card glass-card" id="results-card" style="display:none;">
+      <div class="card-header">
+        <span class="badge badge-results">
+          <span class="badge-dot pulse"></span>
+          RESULTS
+        </span>
+        <h1 id="results-question"></h1>
+        <p class="subtitle" id="results-subtitle">Thanks for voting!</p>
+      </div>
+
+      <div id="chart"></div>
+
+      <!-- Dynamically filled by app.js (creator vs voter) -->
+      <div id="results-footer" class="results-footer"></div>
+    </main>
+
+    <!-- ═══════ LOADING OVERLAY ═══════ -->
+    <div class="loading-overlay" id="loading" style="display:none;">
+      <div class="spinner"></div>
+      <p>Creating your poll...</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

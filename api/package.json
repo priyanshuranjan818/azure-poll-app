@@ -1,0 +1,10 @@
+{
+  "name": "azure-poll-api",
+  "version": "1.0.0",
+  "description": "Azure Functions backend for the Poll App",
+  "main": "index.js",
+  "dependencies": {
+    "@azure/data-tables": "^13.2.0",
+    "uuid": "^9.0.0"
+  }
+}
